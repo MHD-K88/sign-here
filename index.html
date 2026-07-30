@@ -119,6 +119,10 @@ header {
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
+.field label .required-mark {
+  color: var(--red);
+  margin-left: 2px;
+}
 .field input,
 .field select,
 .field textarea {
@@ -359,19 +363,15 @@ header {
         </div>
       </div>
 
-      <!-- SALARY INFORMATION -->
+      <!-- LAST SALARY INFORMATION -->
       <div class="card">
-        <div class="card-header">Salary Information</div>
+        <div class="card-header">Last Salary Information</div>
         <div class="card-body">
-          <div class="alert alert-error" id="alert-salary">Basic salary must be greater than zero to calculate gratuity.</div>
+          <div class="alert alert-error" id="alert-salary">Basic salary is mandatory and must be greater than zero to calculate gratuity.</div>
           <div class="grid g2">
             <div class="field">
-              <label>Basic Salary (AED / month)</label>
-              <input type="number" id="basicSalary" min="0" step="0.01" value="0" />
-            </div>
-            <div class="field">
-              <label>Allowances (AED / month)</label>
-              <input type="number" id="allowances" min="0" step="0.01" value="0" />
+              <label>Basic Salary (AED / month) <span class="required-mark">*</span></label>
+              <input type="number" id="basicSalary" min="0" step="0.01" value="0" required />
             </div>
             <div class="field">
               <label>Housing (AED / month)</label>
@@ -380,6 +380,10 @@ header {
             <div class="field">
               <label>Transportation (AED / month)</label>
               <input type="number" id="transportation" min="0" step="0.01" value="0" />
+            </div>
+            <div class="field">
+              <label>Allowances (AED / month)</label>
+              <input type="number" id="allowances" min="0" step="0.01" value="0" />
             </div>
             <div class="field">
               <label>Fixed Overtime Allowance (AED / month)</label>
@@ -719,12 +723,15 @@ document.addEventListener('DOMContentLoaded', () => {
     setRaw('dailyBasic', fmtAED(dailyBasic));
     setRaw('dailyGross', fmtAED(dailyGross));
 
-    /* salary alert */
+    /* salary alert / mandatory check */
     const alertSalary = document.getElementById('alert-salary');
+    const basicInput = document.getElementById('basicSalary');
     if (basic <= 0) {
       alertSalary.classList.add('show');
+      basicInput.classList.add('invalid');
     } else {
       alertSalary.classList.remove('show');
+      basicInput.classList.remove('invalid');
     }
 
     /* --- DATES & SERVICE --- */
